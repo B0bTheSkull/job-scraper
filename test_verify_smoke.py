@@ -203,12 +203,15 @@ check("Likely Closed is last row", rows[3]["status"] == STATUS_LIKELY_CLOSED)
 
 
 # ---------------------------------------------------------------------------
-print()
-passed = sum(results)
-total = len(results)
-if passed == total:
-    print(f"\033[32mAll {total} checks passed.\033[0m")
-    sys.exit(0)
-else:
-    print(f"\033[31m{total - passed}/{total} checks FAILED.\033[0m")
-    sys.exit(1)
+# Only print the summary and exit when run as a standalone script. Calling
+# sys.exit() at import time aborts pytest's collection phase.
+if __name__ == "__main__":
+    print()
+    passed = sum(results)
+    total = len(results)
+    if passed == total:
+        print(f"\033[32mAll {total} checks passed.\033[0m")
+        sys.exit(0)
+    else:
+        print(f"\033[31m{total - passed}/{total} checks FAILED.\033[0m")
+        sys.exit(1)
